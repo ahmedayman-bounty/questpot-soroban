@@ -68,7 +68,7 @@ Two differences are forced by the platform, and one is a choice.
 
 ```
 contracts/questpot/src/lib.rs    the contract
-contracts/questpot/src/test.rs   12 tests over the escrow and payout rules
+contracts/questpot/src/test.rs   14 tests over the escrow and payout rules
 DEPLOY.md                        every command and transaction hash
 ```
 
@@ -77,7 +77,7 @@ DEPLOY.md                        every command and transaction hash
 Requires Rust and stellar-cli v30 or newer.
 
 ```bash
-cargo test                                   # 12 tests, no network
+cargo test                                   # 14 tests, no network
 stellar contract build                       # target/wasm32v1-none/release/questpot.wasm
 ```
 
