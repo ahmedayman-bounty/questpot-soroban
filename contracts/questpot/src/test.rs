@@ -53,8 +53,7 @@ fn open_escrows_the_money_and_counts_the_pot() {
 
     let id = s
         .client
-        .open(&poster, &s.text("tavern review"), &(1 * ONE), &2_000u64, &(5 * ONE))
-        ;
+        .open(&poster, &s.text("tavern review"), &(1 * ONE), &2_000u64, &(5 * ONE));
 
     assert_eq!(id, 1);
     assert_eq!(s.client.pots_count(), 1);
@@ -81,12 +80,10 @@ fn ids_keep_increasing_across_pots() {
 
     let a = s
         .client
-        .open(&poster, &s.text("a"), &ONE, &2_000u64, &(2 * ONE))
-        ;
+        .open(&poster, &s.text("a"), &ONE, &2_000u64, &(2 * ONE));
     let b = s
         .client
-        .open(&poster, &s.text("b"), &ONE, &2_000u64, &(2 * ONE))
-        ;
+        .open(&poster, &s.text("b"), &ONE, &2_000u64, &(2 * ONE));
 
     assert_eq!(a, 1);
     assert_eq!(b, 2);
@@ -102,8 +99,7 @@ fn submit_records_a_finding_for_anyone() {
 
     let id = s
         .client
-        .open(&poster, &s.text("pot"), &ONE, &2_000u64, &(2 * ONE))
-        ;
+        .open(&poster, &s.text("pot"), &ONE, &2_000u64, &(2 * ONE));
 
     let index = s
         .client
@@ -112,8 +108,7 @@ fn submit_records_a_finding_for_anyone() {
             &id,
             &s.text("https://example.com/report.md"),
             &s.text("sha256:9f2b"),
-        )
-        ;
+        );
 
     assert_eq!(index, 0);
     assert_eq!(s.client.findings_count(&id), 1);
@@ -127,8 +122,7 @@ fn submit_records_a_finding_for_anyone() {
     // Same hunter may submit again; findings are independent.
     let second = s
         .client
-        .submit(&hunter, &id, &s.text("https://example.com/two.md"), &s.text("sha256:aa"))
-        ;
+        .submit(&hunter, &id, &s.text("https://example.com/two.md"), &s.text("sha256:aa"));
     assert_eq!(second, 1);
     assert_eq!(s.client.findings_count(&id), 2);
 }
@@ -142,11 +136,9 @@ fn accept_pays_the_hunter_exactly_once() {
 
     let id = s
         .client
-        .open(&poster, &s.text("pot"), &(2 * ONE), &2_000u64, &(5 * ONE))
-        ;
+        .open(&poster, &s.text("pot"), &(2 * ONE), &2_000u64, &(5 * ONE));
     s.client
-        .submit(&hunter, &id, &s.text("uri"), &s.text("hash"))
-        ;
+        .submit(&hunter, &id, &s.text("uri"), &s.text("hash"));
 
     s.client.accept(&poster, &id, &0);
 
@@ -172,12 +164,10 @@ fn one_pot_cannot_spend_another_pots_escrow() {
     // Pot 1 has exactly one reward in it; pot 2 holds a separate escrow.
     let one = s
         .client
-        .open(&poster, &s.text("drained"), &ONE, &2_000u64, &(1 * ONE))
-        ;
+        .open(&poster, &s.text("drained"), &ONE, &2_000u64, &(1 * ONE));
     let two = s
         .client
-        .open(&poster, &s.text("untouched"), &ONE, &2_000u64, &(3 * ONE))
-        ;
+        .open(&poster, &s.text("untouched"), &ONE, &2_000u64, &(3 * ONE));
 
     s.client.submit(&hunter, &one, &s.text("u1"), &s.text("h1"));
     s.client.submit(&hunter, &one, &s.text("u2"), &s.text("h2"));
@@ -211,8 +201,7 @@ fn close_refunds_only_the_remainder() {
 
     let id = s
         .client
-        .open(&poster, &s.text("pot"), &(2 * ONE), &2_000u64, &(5 * ONE))
-        ;
+        .open(&poster, &s.text("pot"), &(2 * ONE), &2_000u64, &(5 * ONE));
     s.client.submit(&hunter, &id, &s.text("u1"), &s.text("h1"));
     s.client.accept(&poster, &id, &0);
 
@@ -235,16 +224,14 @@ fn a_closed_pot_takes_no_more_findings_or_payments() {
 
     let id = s
         .client
-        .open(&poster, &s.text("pot"), &ONE, &2_000u64, &(2 * ONE))
-        ;
+        .open(&poster, &s.text("pot"), &ONE, &2_000u64, &(2 * ONE));
     s.client.submit(&hunter, &id, &s.text("u1"), &s.text("h1"));
     s.client.close(&poster, &id);
 
     let err = s
         .client
         .try_submit(&hunter, &id, &s.text("u2"), &s.text("h2"))
-        .unwrap_err().unwrap()
-        ;
+        .unwrap_err().unwrap();
     assert_eq!(err, Error::PotClosed);
 
     let err = s.client.try_accept(&poster, &id, &0).unwrap_err().unwrap();
@@ -263,16 +250,14 @@ fn the_deadline_stops_new_findings_but_not_the_poster() {
 
     let id = s
         .client
-        .open(&poster, &s.text("pot"), &ONE, &1_500u64, &(2 * ONE))
-        ;
+        .open(&poster, &s.text("pot"), &ONE, &1_500u64, &(2 * ONE));
     s.client.submit(&hunter, &id, &s.text("u1"), &s.text("h1"));
 
     s.env.ledger().set_timestamp(1_500);
     let err = s
         .client
         .try_submit(&hunter, &id, &s.text("u2"), &s.text("h2"))
-        .unwrap_err().unwrap()
-        ;
+        .unwrap_err().unwrap();
     assert_eq!(err, Error::DeadlinePassed);
 
     // A finding that arrived before the deadline can still be paid after it.
@@ -290,15 +275,13 @@ fn only_the_poster_can_accept_or_close() {
 
     let id = s
         .client
-        .open(&poster, &s.text("pot"), &ONE, &2_000u64, &(2 * ONE))
-        ;
+        .open(&poster, &s.text("pot"), &ONE, &2_000u64, &(2 * ONE));
     s.client.submit(&hunter, &id, &s.text("u1"), &s.text("h1"));
 
     let err = s
         .client
         .try_accept(&stranger, &id, &0)
-        .unwrap_err().unwrap()
-        ;
+        .unwrap_err().unwrap();
     assert_eq!(err, Error::NotPoster);
 
     let err = s.client.try_close(&stranger, &id).unwrap_err().unwrap();
@@ -318,38 +301,33 @@ fn open_rejects_bad_parameters() {
     let err = s
         .client
         .try_open(&poster, &s.text(""), &ONE, &2_000u64, &(2 * ONE))
-        .unwrap_err().unwrap()
-        ;
+        .unwrap_err().unwrap();
     assert_eq!(err, Error::TitleRequired);
 
     let err = s
         .client
         .try_open(&poster, &s.text("t"), &0, &2_000u64, &(2 * ONE))
-        .unwrap_err().unwrap()
-        ;
+        .unwrap_err().unwrap();
     assert_eq!(err, Error::RewardNotPositive);
 
     let err = s
         .client
         .try_open(&poster, &s.text("t"), &ONE, &2_000u64, &0)
-        .unwrap_err().unwrap()
-        ;
+        .unwrap_err().unwrap();
     assert_eq!(err, Error::EscrowNotPositive);
 
     // The reward cannot exceed the escrow.
     let err = s
         .client
         .try_open(&poster, &s.text("t"), &(3 * ONE), &2_000u64, &(2 * ONE))
-        .unwrap_err().unwrap()
-        ;
+        .unwrap_err().unwrap();
     assert_eq!(err, Error::RewardExceedsEscrow);
 
     // The deadline must be in the future.
     let err = s
         .client
         .try_open(&poster, &s.text("t"), &ONE, &1_000u64, &(2 * ONE))
-        .unwrap_err().unwrap()
-        ;
+        .unwrap_err().unwrap();
     assert_eq!(err, Error::DeadlineNotFuture);
 
     assert_eq!(s.client.pots_count(), 0);
@@ -365,21 +343,18 @@ fn submit_rejects_empty_uri_or_hash() {
 
     let id = s
         .client
-        .open(&poster, &s.text("pot"), &ONE, &2_000u64, &(2 * ONE))
-        ;
+        .open(&poster, &s.text("pot"), &ONE, &2_000u64, &(2 * ONE));
 
     let err = s
         .client
         .try_submit(&hunter, &id, &s.text(""), &s.text("h"))
-        .unwrap_err().unwrap()
-        ;
+        .unwrap_err().unwrap();
     assert_eq!(err, Error::UriRequired);
 
     let err = s
         .client
         .try_submit(&hunter, &id, &s.text("u"), &s.text(""))
-        .unwrap_err().unwrap()
-        ;
+        .unwrap_err().unwrap();
     assert_eq!(err, Error::HashRequired);
 }
 
@@ -394,8 +369,7 @@ fn unknown_pots_and_findings_are_reported() {
 
     let id = s
         .client
-        .open(&poster, &s.text("pot"), &ONE, &2_000u64, &(2 * ONE))
-        ;
+        .open(&poster, &s.text("pot"), &ONE, &2_000u64, &(2 * ONE));
 
     let err = s.client.try_finding(&id, &0).unwrap_err().unwrap();
     assert_eq!(err, Error::NoSuchFinding);
@@ -403,7 +377,6 @@ fn unknown_pots_and_findings_are_reported() {
     let err = s
         .client
         .try_accept(&poster, &id, &0)
-        .unwrap_err().unwrap()
-        ;
+        .unwrap_err().unwrap();
     assert_eq!(err, Error::NoSuchFinding);
 }
