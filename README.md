@@ -16,10 +16,10 @@ escrow. Whatever is left when the poster closes the pot goes back to the poster.
 
 ## Live on testnet
 
-- Contract: `CCNPRGFE6VR7UNXIIACEQN5HODNJQVHSJ7QTX2ZQG5JV5H5KPXSVY6SM`
+- Contract: `CDZLX4MXIDEYSNRP6BK5WL6IFGWJ7NFH5FMGXMHRYXW5L3AYFJYWKQ5M`
 - Token: native XLM, through its Stellar Asset Contract
   `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`
-- Explorer: https://stellar.expert/explorer/testnet/contract/CCNPRGFE6VR7UNXIIACEQN5HODNJQVHSJ7QTX2ZQG5JV5H5KPXSVY6SM
+- Explorer: https://stellar.expert/explorer/testnet/contract/CDZLX4MXIDEYSNRP6BK5WL6IFGWJ7NFH5FMGXMHRYXW5L3AYFJYWKQ5M
 
 Real transactions, in order: a pot opened with 5 XLM escrowed, a finding
 submitted, that finding paid 1 XLM to the hunter, then a second pot opened and
@@ -135,7 +135,7 @@ this repo; the Stellar SDK it uses is loaded from jsDelivr, pinned to v13.
 
 ## What is finished, and what is not
 
-Finished: the contract, the twelve tests, the testnet deployment, a real
+Finished: the contract, the fourteen tests, the testnet deployment, a real
 open / submit / accept / close run with the transaction hashes to check, and the
 page that reads it live.
 

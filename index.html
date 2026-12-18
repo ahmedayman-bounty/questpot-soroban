@@ -144,7 +144,7 @@
 
   <section id="proof" class="wrap">
     <div class="sec-head"><h2>On-chain proof</h2></div>
-    <p class="lede" style="margin-bottom:24px;font-size:15.5px">Six transactions on the Stellar testnet, in order. The contract that holds the escrow is <span style="font-family:var(--mono);color:var(--ink)">CCNPRGFE6VR7UNXIIACEQN5HODNJQVHSJ7QTX2ZQG5JV5H5KPXSVY6SM</span>. Every hash below is a link to the explorer.</p>
+    <p class="lede" style="margin-bottom:24px;font-size:15.5px">Six transactions on the Stellar testnet, in order. The contract that holds the escrow is <span style="font-family:var(--mono);color:var(--ink)">CDZLX4MXIDEYSNRP6BK5WL6IFGWJ7NFH5FMGXMHRYXW5L3AYFJYWKQ5M</span>. Every hash below is a link to the explorer.</p>
     <div class="txs">
       <a class="tx" href="https://stellar.expert/explorer/testnet/tx/4eebe67bd3faa9d36a2694d5ebbec5a923f89e049c090695d02020376c621069" target="_blank" rel="noopener"><div class="k">Deploy the contract</div><div class="h">ledger 6,317,020</div><div class="hash">4eebe67bd3faa9d36a2694d5ebbec5a923f89e049c090695d02020376c621069</div></a>
       <a class="tx" href="https://stellar.expert/explorer/testnet/tx/e107e2870e5f430b305db1ea4dfbd2b9ec23e9cf1b27f41be7ae5ca012bf67f9" target="_blank" rel="noopener"><div class="k">Open pot 1 · 5 XLM escrowed</div><div class="h">ledger 6,317,023</div><div class="hash">e107e2870e5f430b305db1ea4dfbd2b9ec23e9cf1b27f41be7ae5ca012bf67f9</div></a>
@@ -166,7 +166,7 @@
       <div>
         <p class="lede" style="font-size:15.5px">Every step above is a transaction on the Stellar testnet, not a button in a database. This page reads the contract over Soroban RPC and renders what it finds; it holds no state of its own and cannot change anything.</p>
         <div class="links">
-          <a class="btn" href="https://stellar.expert/explorer/testnet/contract/CCNPRGFE6VR7UNXIIACEQN5HODNJQVHSJ7QTX2ZQG5JV5H5KPXSVY6SM" target="_blank" rel="noopener">The contract in the explorer</a>
+          <a class="btn" href="https://stellar.expert/explorer/testnet/contract/CDZLX4MXIDEYSNRP6BK5WL6IFGWJ7NFH5FMGXMHRYXW5L3AYFJYWKQ5M" target="_blank" rel="noopener">The contract in the explorer</a>
           <a class="btn" href="https://github.com/ahmedayman-bounty/questpot-soroban" target="_blank" rel="noopener">Source</a>
         </div>
       </div>
@@ -189,25 +189,25 @@
     <div class="sec-head"><h2>Run it yourself</h2></div>
     <p class="lede" style="margin-bottom:22px;font-size:15.5px">The contract is live on the Stellar testnet. These are the exact commands, in order, against the deployed contract.</p>
     <pre><span class="c"># open a pot with 5 XLM escrowed and a 1 XLM reward per accepted finding</span>
-stellar contract invoke --id CCNPRGFE6VR7UNXIIACEQN5HODNJQVHSJ7QTX2ZQG5JV5H5KPXSVY6SM \
+stellar contract invoke --id CDZLX4MXIDEYSNRP6BK5WL6IFGWJ7NFH5FMGXMHRYXW5L3AYFJYWKQ5M \
   --source me --network testnet -- \
   <span class="f">open</span> --poster &lt;YOUR_ADDRESS&gt; --title "tavern review" \
   --reward 10000000 --deadline 1798488000 --escrow 50000000
 
 <span class="c"># submit a finding: a URI and the sha256 of the write-up</span>
-stellar contract invoke --id CCNPRGFE6VR7UNXIIACEQN5HODNJQVHSJ7QTX2ZQG5JV5H5KPXSVY6SM \
+stellar contract invoke --id CDZLX4MXIDEYSNRP6BK5WL6IFGWJ7NFH5FMGXMHRYXW5L3AYFJYWKQ5M \
   --source hunter --network testnet -- \
   <span class="f">submit</span> --hunter &lt;HUNTER_ADDRESS&gt; --id 1 \
   --uri "https://example.org/reports/tavern.md" --hash "sha256:9f2b7c41"
 
 <span class="c"># the poster accepts one finding, which pays the hunter out of that pot</span>
-stellar contract invoke --id CCNPRGFE6VR7UNXIIACEQN5HODNJQVHSJ7QTX2ZQG5JV5H5KPXSVY6SM \
+stellar contract invoke --id CDZLX4MXIDEYSNRP6BK5WL6IFGWJ7NFH5FMGXMHRYXW5L3AYFJYWKQ5M \
   --source me --network testnet -- \
   <span class="f">accept</span> --poster &lt;YOUR_ADDRESS&gt; --id 1 --index 0</pre>
     <div class="links">
       <a class="btn primary" href="https://github.com/ahmedayman-bounty/questpot-soroban" target="_blank" rel="noopener">Read the contract</a>
       <a class="btn" href="https://github.com/ahmedayman-bounty/questpot-soroban/blob/main/DEPLOY.md" target="_blank" rel="noopener">Every command and hash</a>
-      <a class="btn" href="https://stellar.expert/explorer/testnet/contract/CCNPRGFE6VR7UNXIIACEQN5HODNJQVHSJ7QTX2ZQG5JV5H5KPXSVY6SM" target="_blank" rel="noopener">Contract on stellar.expert</a>
+      <a class="btn" href="https://stellar.expert/explorer/testnet/contract/CDZLX4MXIDEYSNRP6BK5WL6IFGWJ7NFH5FMGXMHRYXW5L3AYFJYWKQ5M" target="_blank" rel="noopener">Contract on stellar.expert</a>
     </div>
   </section>
 </main>
@@ -225,7 +225,7 @@ stellar contract invoke --id CCNPRGFE6VR7UNXIIACEQN5HODNJQVHSJ7QTX2ZQG5JV5H5KPXS
 <!-- The Stellar SDK, pinned to a major version. jsDelivr serves it as a plain script. -->
 <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@13/dist/stellar-sdk.min.js"></script>
 <script>
-const CONTRACT = "CCNPRGFE6VR7UNXIIACEQN5HODNJQVHSJ7QTX2ZQG5JV5H5KPXSVY6SM";
+const CONTRACT = "CDZLX4MXIDEYSNRP6BK5WL6IFGWJ7NFH5FMGXMHRYXW5L3AYFJYWKQ5M";
 const RPC_URL = "https://soroban-testnet.stellar.org";
 const STROOPS = 1e7;
 
