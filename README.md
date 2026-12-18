@@ -124,17 +124,25 @@ Read only views: `token`, `pots_count`, `pot`, `findings_count`, `finding`,
 `budget`, `paid`, `is_accepted`, `hunter`. `pot` returns the whole pot, so a
 client can render the list from `pots_count` plus one `pot` call per id.
 
+## The app
+
+The page at https://ahmedayman-bounty.github.io/questpot-soroban/ reads this
+contract over Soroban RPC. It calls the read only views (`pots_count`, `pot`,
+`finding`) through `simulateTransaction`, which never signs and never sends, and
+renders what the chain returns. If Soroban RPC cannot be reached it shows the
+state it last read and labels it as a snapshot. The source is `index.html` in
+this repo; the Stellar SDK it uses is loaded from jsDelivr, pinned to v13.
+
 ## What is finished, and what is not
 
-Finished: the contract, the twelve tests, the testnet deployment, and a real
-open / submit / accept / close run with the transaction hashes to check.
+Finished: the contract, the twelve tests, the testnet deployment, a real
+open / submit / accept / close run with the transaction hashes to check, and the
+page that reads it live.
 
 Not finished, and worth saying plainly:
 
-- The web app is still the Gno one. It reads a realm over Gno's RPC; pointing it
-  at this contract is a separate change and is not done yet.
-- The 48 second demo video on the DoraHacks build is of the Gno realm, not this
-  contract.
+- No demo video of this contract yet. The one on the older DoraHacks build is of
+  the Gno realm, not this one.
 - No audit. The escrow logic is small enough to read in one sitting and the tests
   cover the rules above, but nothing here has been reviewed by anyone else.
 - Findings are stored on chain as strings, so a pot with hundreds of findings
